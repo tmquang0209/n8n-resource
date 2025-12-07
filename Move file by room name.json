@@ -1,0 +1,452 @@
+{
+  "name": "Move file by room name",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "14zuyXotDl4DJdIOHX7PwfwiLmfoWRrFoBMyTZaRiQmc",
+          "mode": "list",
+          "cachedResultName": "Thông tin cá nhân (Câu trả lời)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14zuyXotDl4DJdIOHX7PwfwiLmfoWRrFoBMyTZaRiQmc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1725890441,
+          "mode": "list",
+          "cachedResultName": "Câu trả lời biểu mẫu 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14zuyXotDl4DJdIOHX7PwfwiLmfoWRrFoBMyTZaRiQmc/edit#gid=1725890441"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        16
+      ],
+      "id": "b5180e7e-43e6-4fcf-8a12-6a967ad23230",
+      "name": "Google Sheets Trigger",
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "7MLylJ8KAcB2B5bp",
+          "name": "tmquang0209"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $json.ten_phong }}",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1XSn_5Ko96MeW-zeg6H8LJN00gALIOE0R",
+            "mode": "list",
+            "cachedResultName": "Demo",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1XSn_5Ko96MeW-zeg6H8LJN00gALIOE0R"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -64,
+        16
+      ],
+      "id": "fb067560-4cbf-44d5-9c3b-751ab5612442",
+      "name": "Search files and folders",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DuTdWkswS2IV257t",
+          "name": "tmquang0209"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ $('Prepare data').item.json.ten_phong }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1XSn_5Ko96MeW-zeg6H8LJN00gALIOE0R",
+          "mode": "list",
+          "cachedResultName": "Demo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1XSn_5Ko96MeW-zeg6H8LJN00gALIOE0R"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        848,
+        96
+      ],
+      "id": "f2b07010-8dfe-4fd9-b297-ae53a96db874",
+      "name": "Create folder",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DuTdWkswS2IV257t",
+          "name": "tmquang0209"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fc3bad60-70d9-41b6-8875-1326c139259e",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        16
+      ],
+      "id": "146f2089-88bc-4370-b062-ce55319f5f3e",
+      "name": "If",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "41e2cd4d-8578-4a35-b408-356a1d4394c8",
+              "name": "citizen_id_card",
+              "value": "={{ $json.CCCD.split(\",\").map(item => item.trim()) }}",
+              "type": "array"
+            },
+            {
+              "id": "a3818636-74aa-4a7a-894e-6865ae5fda97",
+              "name": "vehicle_registration",
+              "value": "={{ $json['Đăng ký xe'].split(\",\").map(item => item.trim()) }}",
+              "type": "array"
+            },
+            {
+              "id": "071ab1ed-85e2-452c-8250-e92685b3915f",
+              "name": "room_number",
+              "value": "={{ $json['Tên Phòng'] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -352,
+        16
+      ],
+      "id": "a633d89f-5c30-4739-ba3e-ee2610f4b5e8",
+      "name": "Prepare data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c360fcf2-8271-42fc-9faa-c94cfa901118",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "1a3b89b9-df85-4bd1-bd62-0fefaf4ce920",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        176,
+        16
+      ],
+      "id": "0621bf4b-73e2-43c0-9d73-292b98a9df7a",
+      "name": "Format folder id",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.dang_ky_xe }}",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Prepare folder ID').item.json.folderID }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1696,
+        -80
+      ],
+      "id": "24d863ab-8d8a-4a97-8337-8981c503ea64",
+      "name": "Move vehicle registration file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DuTdWkswS2IV257t",
+          "name": "tmquang0209"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "dang_ky_xe",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        -80
+      ],
+      "id": "942d9f38-6fbb-4ba4-89d1-d719280dfe60",
+      "name": "Split Out vehicle registration"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "cccd",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        -256
+      ],
+      "id": "67f20686-6d4b-49b0-b77c-cbb76c801560",
+      "name": "Split out citizen identification card"
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.cccd }}",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Prepare folder ID').item.json.folderID }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1696,
+        -256
+      ],
+      "id": "cb70b8c4-2243-4733-b757-adafc6d97364",
+      "name": "Move citizen identification card",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DuTdWkswS2IV257t",
+          "name": "tmquang0209"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const searchFolder = $('Search files and folders').first().json.id\nconst createFolder = $input.first().json.id\nconst folderID = searchFolder ?? createFolder;\n\nconst extractDriveId = (url) => {\n  if (!url) return null;\n  const re = /(?:id=|\\/d\\/|\\/file\\/d\\/)([A-Za-z0-9_-]{10,})/;\n  const m = url.match(re);\n  if (m && m[1]) return m[1];\n  if (/^[A-Za-z0-9_-]{10,}$/.test(url)) return url;\n  return null;\n};\n\nconst src = $('Prepare data').first().json || {};\n\nreturn {\n  citizen_id_card: (src.CCCD || []).map(extractDriveId).filter(Boolean),\n  vehicle_registration: (src.dang_ky_xe || []).map(extractDriveId).filter(Boolean),\n  folderID\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1168,
+        -128
+      ],
+      "id": "9a297237-229f-4eb2-9fad-b77fb7719ca0",
+      "name": "Get ID only"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Prepare data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Format folder id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get ID only",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare data": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format folder id": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out vehicle registration": {
+      "main": [
+        [
+          {
+            "node": "Move vehicle registration file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split out citizen identification card": {
+      "main": [
+        [
+          {
+            "node": "Move citizen identification card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move citizen identification card": {
+      "main": [
+        []
+      ]
+    },
+    "Get ID only": {
+      "main": [
+        [
+          {
+            "node": "Split out citizen identification card",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out vehicle registration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder": {
+      "main": [
+        [
+          {
+            "node": "Get ID only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c911e572-fc1e-4c69-b993-e02575a8a49d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "328c0a00cce6f47a0afccc93f1a652b74c7cf73a4a0acb97edeebb6ba92dec75"
+  },
+  "id": "dIeJXyt5SXRGHrGU",
+  "tags": []
+}
